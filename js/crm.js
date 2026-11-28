@@ -7,7 +7,7 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const view = () => $('#view');
 
-  const STANDARD_PLANS = ['₹5 Lakh Bhisi', '₹10 Lakh Bhisi', '₹15 Lakh Bhisi', '₹20 Lakh Bhisi', '₹25 Lakh Bhisi', '₹50 Lakh Bhisi', 'Not sure yet'];
+  const STANDARD_PLANS = ['₹2 Lakh Bhisi', '₹3 Lakh Bhisi', '₹5 Lakh Bhisi', '₹10 Lakh Bhisi', '₹15 Lakh Bhisi', '₹25 Lakh Bhisi', '₹50 Lakh Bhisi', '₹1 Crore Bhisi', 'Not sure yet'];
 
   const ICONS = {
     phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1z"/></svg>',
@@ -473,7 +473,7 @@
             <select id="lostPreset">
               <option>Not interested right now</option>
               <option>Monthly instalment too high</option>
-              <option>Joined another chit fund</option>
+              <option>Joined another chit / Bhisi</option>
               <option>Wanted a loan, not a chit</option>
               <option>Could not reach after many attempts</option>
               <option>Wrong / fake details</option>

@@ -55,14 +55,14 @@ function organization(site, base) {
     url: `${base}/`,
     logo: { '@type': 'ImageObject', url: `${base}/images/logo.png` },
     image: `${base}/images/og-image.jpg`,
-    description: `${site.shortName} runs chit fund (Bhisi) savings groups in ${site.city}, with fixed monthly instalments and open, transparent monthly bidding (Boli).`,
+    description: `${site.shortName} runs Bhisi (chit) savings groups in ${site.city}, with fixed monthly instalments and open, transparent monthly bidding (Boli).`,
     slogan: 'Secure your future with us',
     telephone: telephone(site.phone),
     email: site.email,
     address: parseAddress(site.address),
     areaServed: (site.areaServed || []).map(name => ({ '@type': name === 'Maharashtra' ? 'State' : 'City', name })),
     contactPoint: contactPoints,
-    knowsAbout: ['Chit funds', 'Bhisi', 'Group savings', 'Chit Funds Act, 1982'],
+    knowsAbout: ['Chits', 'Bhisi', 'Group savings'],
     ...(amounts.length ? { priceRange: `${lakhLabel(Math.min(...amounts))} – ${lakhLabel(Math.max(...amounts))}` } : {}),
     currenciesAccepted: 'INR',
   };
@@ -76,16 +76,16 @@ function organization(site, base) {
     }];
   }
   if (site.registrationNo) {
-    org.identifier = { '@type': 'PropertyValue', name: `Chit fund registration number (${site.registeredUnder})`, value: site.registrationNo };
+    org.identifier = { '@type': 'PropertyValue', name: `Chit registration number (${site.registeredUnder})`, value: site.registrationNo };
   }
   if ((site.socialProfiles || []).length) org.sameAs = site.socialProfiles;
   if (amounts.length) {
     org.hasOfferCatalog = {
       '@type': 'OfferCatalog',
-      name: 'Bhisi (chit fund) plans',
+      name: 'Bhisi (chit) plans',
       itemListElement: site.plans.map(plan => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'FinancialProduct', name: `${lakhLabel(plan.amount)} Bhisi`, description: `${lakhLabel(plan.amount)} chit fund group running for ${plan.months} months` },
+        itemOffered: { '@type': 'FinancialProduct', name: `${lakhLabel(plan.amount)} Bhisi`, description: `${lakhLabel(plan.amount)} chit group running for ${plan.months} months` },
       })),
     };
   }

@@ -463,7 +463,7 @@ function initBotPopup() {
     leadPlans().forEach(option => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = option.startsWith('Not sure') ? 'Not sure yet' : option.replace(' Bhisi', '').replace(/\s*\((.+)\)/, ' · $1');
+      btn.textContent = option.startsWith('Not sure') ? 'Not sure yet' : option.replace(/\s*Bhisi.*$/, '');
       btn.addEventListener('click', () => {
         if (!lead || lead.step !== 'plan') return;
         addChatMessage(btn.textContent, 'user');
@@ -1293,6 +1293,25 @@ function initPlans() {
     grid.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     sync();
+
+    // Phones only: the plan cards slide by themselves, one card every 3.5 seconds, and go back to
+    // the first card after the last. Touching the cards pauses it for a while; it never moves while
+    // the plans are off screen, the tab is hidden, or the visitor prefers less motion.
+    const phone = window.matchMedia('(max-width: 768px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    let pausedUntil = 0;
+    const cardStep = () => (grid.querySelector('.plan-card')?.offsetWidth || 260) + 12;
+    const pause = () => { pausedUntil = Date.now() + 8000; };
+    ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(type => grid.addEventListener(type, pause, { passive: true }));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.5 }).observe(grid);
+    }
+    setInterval(() => {
+      if (!phone.matches || still.matches || !inView || document.hidden || Date.now() < pausedUntil) return;
+      const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 8;
+      grid.scrollTo({ left: atEnd ? 0 : grid.scrollLeft + cardStep(), behavior: 'smooth' });
+    }, 3500);
   }
 }
 

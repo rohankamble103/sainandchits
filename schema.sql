@@ -152,9 +152,9 @@ SELECT 'Office and document verification', 'Reach us directly if you need help v
 WHERE NOT EXISTS (SELECT 1 FROM support_items WHERE title = 'Office and document verification');
 
 INSERT INTO job_openings (title, department, location, job_type, experience, description, requirements, is_active, sort_order)
-SELECT 'Chit Fund Relationship Officer', 'Sales & Operations', 'Nagpur, Maharashtra', 'Full Time', '1-3 Years', 'Guide prospective members through Bhisi savings plans, assist with documentation, and support monthly bidding cycles.', 'Strong communication skills in Marathi/Hindi/English, basic understanding of chit funds or financial products, customer-focused approach.', TRUE, 10
-WHERE NOT EXISTS (SELECT 1 FROM job_openings WHERE title = 'Chit Fund Relationship Officer');
+SELECT 'Chit Relationship Officer', 'Sales & Operations', 'Nagpur, Maharashtra', 'Full Time', '1-3 Years', 'Guide prospective members through Bhisi savings plans, assist with documentation, and support monthly bidding cycles.', 'Strong communication skills in Marathi/Hindi/English, basic understanding of chits, Bhisi or financial products, customer-focused approach.', TRUE, 10
+WHERE NOT EXISTS (SELECT 1 FROM job_openings WHERE title = 'Chit Relationship Officer');
 
 INSERT INTO job_openings (title, department, location, job_type, experience, description, requirements, is_active, sort_order)
-SELECT 'Accounts & Compliance Executive', 'Finance & Accounts', 'Nagpur, Maharashtra', 'Full Time', '2-4 Years', 'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings under Chit Funds Act.', 'B.Com / M.Com or equivalent, proficiency in Tally/accounting software, attention to detail and ledger accuracy.', TRUE, 20
+SELECT 'Accounts & Compliance Executive', 'Finance & Accounts', 'Nagpur, Maharashtra', 'Full Time', '2-4 Years', 'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings with the Registrar of Chits.', 'B.Com / M.Com or equivalent, proficiency in Tally/accounting software, attention to detail and ledger accuracy.', TRUE, 20
 WHERE NOT EXISTS (SELECT 1 FROM job_openings WHERE title = 'Accounts & Compliance Executive');

@@ -317,7 +317,7 @@ function emailShell(title, innerHtml, { customer = false } = {}) {
   const company = companyDetails();
   const site = siteConfig();
   const website = company.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const registration = [`Registered under the ${site.registeredUnder || 'Chit Funds Act, 1982'}`, site.registrationNo ? `Reg. No. ${site.registrationNo}` : ''].filter(Boolean).join(' · ');
+  const registration = ['Registered with the Registrar of Chits, Maharashtra', site.registrationNo ? `Reg. No. ${site.registrationNo}` : ''].filter(Boolean).join(' · ');
   const link = (href, text) => `<a href="${escapeEmailHtml(href)}" style="color:${RED};text-decoration:none;">${escapeEmailHtml(text)}</a>`;
   return withFont(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><title>${escapeEmailHtml(title)}</title>
@@ -330,7 +330,7 @@ function emailShell(title, innerHtml, { customer = false } = {}) {
         <td style="vertical-align:middle;padding-right:12px;"><img src="cid:${MARK_CID}" width="44" height="44" alt="" style="display:block;border:0;border-radius:10px;"></td>
         <td style="vertical-align:middle;">
           <div style="font-size:17px;font-weight:700;letter-spacing:0.2px;color:#ffffff;">${escapeEmailHtml(company.name)}</div>
-          <div style="font-size:12.5px;color:#f6d9d6;margin-top:2px;">Trusted Bhisi &amp; chit fund savings · ${escapeEmailHtml(String(site.city || 'Nagpur').split(',')[0])}</div>
+          <div style="font-size:12.5px;color:#f6d9d6;margin-top:2px;">Trusted Bhisi &amp; chit savings · ${escapeEmailHtml(String(site.city || 'Nagpur').split(',')[0])}</div>
         </td>
       </tr></table>
     </td></tr>

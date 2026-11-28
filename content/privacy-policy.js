@@ -11,7 +11,7 @@ module.exports = function privacyPolicy(site) {
 This Privacy Policy explains how ${site.company} ("Sainand Chits", "we", "us" or "our") collects, uses, stores and protects your personal information when you visit our website, send us an enquiry, chat with our website assistant, apply for a job, or speak with our team. Where we rely on your consent, we ask for it separately on each form, next to a short notice explaining how your details will be used.
 
 ## 1. Who we are
-${site.company} runs registered Bhisi (chit fund) savings groups from ${site.city}. For this policy, we are the organisation that decides how and why your personal information is used.
+${site.company} runs registered Bhisi (chit) savings groups from ${site.city}. For this policy, we are the organisation that decides how and why your personal information is used.
 
 Office: ${office}
 Email: ${site.email}
@@ -41,7 +41,7 @@ Information we do NOT ask for on this website:
 - To consider your job application and contact you about it.
 - To keep accurate records of our conversations with you.
 - To protect our website from spam, fraud and misuse.
-- To meet our legal and regulatory obligations, including those under the Chit Funds Act, 1982.
+- To meet our legal and regulatory obligations, including those under the central chit law (Act No. 40 of 1982).
 - With your consent, to tell you about new Bhisi groups or services. You can ask us to stop at any time.
 
 ## 4. Who we share your information with
@@ -71,7 +71,7 @@ No method of storage or transfer over the internet is completely secure, but we 
 We keep your information only for as long as we need it:
 - Enquiries and call notes: while we are helping you, and for a reasonable period afterwards so we can answer any follow-up questions.
 - Job applications: for as long as needed to fill the role and for a reasonable period afterwards, unless you ask us to delete them sooner.
-- Member records: for the period required by the Chit Funds Act, 1982 and other applicable laws.
+- Member records: for the period required by the central chit law (Act No. 40 of 1982) and other applicable laws.
 
 When information is no longer needed, we delete it or make it anonymous.
 

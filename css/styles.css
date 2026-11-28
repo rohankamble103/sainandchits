@@ -3698,7 +3698,8 @@ header .logo-img { height: 46px; width: auto; }
 /* ---- contact ---- */
 a.info-row { color: inherit; text-decoration: none; border-radius: 10px; transition: background .15s; }
 a.info-row:hover { background: rgba(180,24,28,.04); }
-.info-wa { background: #1f9d55 !important; }
+/* WhatsApp: real logo in white, same red circle as the other contact icons */
+.info-wa svg { width: 22px; height: 22px; fill: currentColor; display: block; }
 .contact-page { margin-top: 10px; }
 .contact-map { margin-top: 26px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-card); background: var(--paper-2); }
 .contact-map iframe { display: block; width: 100%; height: 340px; border: 0; }
@@ -4915,3 +4916,24 @@ main .site-page-content .site-page-body > p:last-child { margin-bottom: 0; }
 .bot-enquiry-form.is-sent { padding: 10px 12px !important; }
 .bot-enquiry-form.is-sent .bot-enquiry-done strong { font-size: 13.5px; }
 .bot-enquiry-form.is-sent .bot-enquiry-done span:last-child { font-size: 12px; }
+
+/* ---- Sai button: gentle "breathing", in step with the Enquire Now button ---- */
+@keyframes sai-breathe { 0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(138,18,21,.28); } 50% { transform: scale(1.04); box-shadow: 0 10px 24px rgba(138,18,21,.36), 0 0 0 4px rgba(180,24,28,.1); } }
+@keyframes sai-breathe-sm { 0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(138,18,21,.25); } 50% { transform: scale(1.03); box-shadow: 0 6px 16px rgba(138,18,21,.32), 0 0 0 3px rgba(180,24,28,.1); } }
+.bot-avatar { animation: sai-breathe 2.6s ease-in-out infinite; }
+.bot-avatar:hover, .bot-avatar:focus-visible, .bot-widget:has(.bot-popup.show) .bot-avatar { animation: none; }
+@media (max-width: 768px) { .bot-avatar { animation-name: sai-breathe-sm; } }
+@media (prefers-reduced-motion: reduce) { .bot-avatar { animation: none; } }
+
+/* Plan popup: "Most popular" label only on popular plans */
+.pd-tag[hidden] { display: none !important; }
+
+/* Plans: 8 plans show as two rows of 4 on larger screens (phones keep the swipe row) */
+@media (min-width: 900px) {
+  .plan-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 20px; overflow: visible !important; padding-top: 14px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .plan-grid > .plan-card { width: auto !important; min-width: 0 !important; max-width: none !important; flex: none !important; }
+}
+
+/* Sai chat: plan buttons show just the amount, 3 per row */
+.bot-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bot-choices button { padding: 8px 4px; white-space: nowrap; }

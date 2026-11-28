@@ -29,15 +29,15 @@ module.exports = {
   mapQuery: 'Sainand Chits India, Nagpur, Maharashtra', // used for the map on the Contact page
 
   // ---- Registration (shown only when filled in) ----
-  registrationNo: '', // TODO: chit fund registration number, e.g. 'CF/NGP/2025/001'
-  registeredUnder: 'Chit Funds Act, 1982',
+  registrationNo: '', // TODO: chit registration number, e.g. 'CF/NGP/2025/001'
+  registeredUnder: 'central chit law (Act No. 40 of 1982)',
   yearsOfService: 10, // the organisation's years of service
 
   // ---- Numbers bar on the home page (keep these honest; change when you have real figures) ----
   stats: [
     { value: 10, suffix: '+', label: 'Years of service' },
     { value: 100, suffix: '+', label: 'Families served' }, // TODO: real figure
-    { value: 6, suffix: '', label: 'Bhisi plans' },
+    { value: 8, suffix: '', label: 'Bhisi plans' },
     { value: 100, suffix: '%', label: 'Transparent bidding' },
   ],
 
@@ -50,10 +50,13 @@ module.exports = {
   fixedMonths: 2,
   plans: [
     // From the plan presentations: members = months. Full monthly instalment = amount ÷ members.
+    { amount: 200000, months: 25, members: 25, featured: true },
+    { amount: 300000, months: 25, members: 25, featured: true },
     { amount: 500000, months: 25, members: 25, featured: true },
     { amount: 1000000, months: 25, members: 25, featured: true },
-    { amount: 2500000, months: 25, members: 25, featured: true },
-    { amount: 5000000, months: 50, members: 50 },
+    { amount: 1500000, months: 25, members: 25 },
+    { amount: 2500000, months: 25, members: 25 },
+    { amount: 5000000, months: 50, members: 50, featured: true },
     { amount: 10000000, months: 50, members: 50 },
   ],
 

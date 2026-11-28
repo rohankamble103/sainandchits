@@ -119,7 +119,7 @@ function footer(site) {
     <div class="footer-grid">
       <div class="footer-col">
         <div class="footer-brand"><div class="footer-logo-plate"><img src="/images/logo.webp" alt="${esc(site.company)}" class="footer-logo-img" loading="lazy"></div></div>
-        <p>Bhisi (chit fund) savings groups in ${esc(site.city)}, backed by ${esc(site.yearsOfService)} years of service. Transparent monthly bidding, every payment recorded, a statement every month.</p>
+        <p>Registered Bhisi (chit) savings groups in ${esc(site.city)}, backed by ${esc(site.yearsOfService)} years of service. Transparent monthly bidding, every payment recorded, a statement every month.</p>
         <p class="footer-reg">${ICON.check}${regLine(site)}</p>
       </div>
       <div class="footer-col">
@@ -179,8 +179,11 @@ function stats(site) {
 function plans(site) {
   // A short line under each plan card, chosen by plan amount.
   const PLAN_LINES = {
+    200000: 'Start small. Dream big.',
+    300000: 'Little steps, steady growth.',
     500000: 'Small savings today, a big smile tomorrow.',
     1000000: 'Ready for something bigger? Start here.',
+    1500000: 'Your next milestone, within reach.',
     2500000: 'Big plans need steady steps.',
     5000000: 'Big money, built together.',
     10000000: 'Think big. Save together. Build a legacy.',

@@ -7,7 +7,7 @@
 module.exports = function terms(site) {
   return `Last updated: 3 November 2026
 
-These Terms & Conditions apply to your use of this website and give a plain-language summary of how chits (Bhisi groups) run by ${site.company} ("Sainand Chits", "the Foreman", "we", "us" or "our") work. Every chit is governed by the Chit Funds Act, 1982, the Maharashtra Chit Funds Rules, and the Chit Agreement you sign when you join. If anything on this page differs from your signed Chit Agreement or from the law, the Chit Agreement and the law will apply.
+These Terms & Conditions apply to your use of this website and give a plain-language summary of how chits (Bhisi groups) run by ${site.company} ("Sainand Chits", "the Foreman", "we", "us" or "our") work. Every chit is governed by the central chit law (Act No. 40 of 1982), the Maharashtra chit rules, and the Chit Agreement you sign when you join. If anything on this page differs from your signed Chit Agreement or from the law, the Chit Agreement and the law will apply.
 
 ## 1. Using this website
 - The information on this website is for general guidance only. It is not an offer, a contract, or financial advice.
@@ -64,7 +64,7 @@ These Terms & Conditions apply to your use of this website and give a plain-lang
 
 ## 9. Records, receipts and inspection
 - We issue a receipt for every payment and send each member a statement every month.
-- Members may inspect the records of their chit at our office, as allowed under Section 44 of the Chit Funds Act, 1982, on giving reasonable notice.
+- Members may inspect the records of their chit at our office, as allowed under Section 44 of the central chit law (Act No. 40 of 1982), on giving reasonable notice.
 - Chit money is kept in a bank approved under the Act.
 
 ## 10. If we are unable to continue a chit
@@ -72,7 +72,7 @@ If, for any reason, we are unable to continue a chit, members who have not yet w
 
 ## 11. Disputes
 - If you have a concern, please speak to our team first. Most questions can be resolved quickly.
-- Disputes about a chit are settled as provided in the Chit Funds Act, 1982 and the Maharashtra Chit Funds Rules, including through the Registrar of Chits.
+- Disputes about a chit are settled as provided in the central chit law (Act No. 40 of 1982) and the Maharashtra chit rules, including through the Registrar of Chits.
 - Any other dispute about these terms or this website is subject to the laws of India, and the courts at Nagpur, Maharashtra, will have jurisdiction.
 
 ## 12. Website content and links

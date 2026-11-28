@@ -201,13 +201,13 @@ async function initDbExtensions() {
         INSERT INTO job_openings (title, department, location, job_type, experience, description, requirements, is_active, sort_order)
         VALUES
         (
-          'Chit Fund Relationship Officer',
+          'Chit Relationship Officer',
           'Sales & Operations',
           'Nagpur, Maharashtra',
           'Full Time',
           '1-3 Years',
           'Guide prospective members through Bhisi savings plans, assist with documentation, and support monthly bidding cycles.',
-          'Strong communication skills in Marathi/Hindi/English, basic understanding of chit funds or financial products, customer-focused approach.',
+          'Strong communication skills in Marathi/Hindi/English, basic understanding of chits, Bhisi or financial products, customer-focused approach.',
           TRUE,
           1
         ),
@@ -217,7 +217,7 @@ async function initDbExtensions() {
           'Nagpur, Maharashtra',
           'Full Time',
           '2-4 Years',
-          'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings under Chit Funds Act.',
+          'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings with the Registrar of Chits.',
           'B.Com / M.Com or equivalent, proficiency in Tally/accounting software, attention to detail and ledger accuracy.',
           TRUE,
           2
@@ -350,6 +350,39 @@ async function initDbExtensions() {
         );
       }
       await pool.query("INSERT INTO app_flags (name) VALUES ('faqs-v2') ON CONFLICT DO NOTHING");
+    }
+    // One-time: the website no longer uses the word "fund". Update FAQs, job openings and pages
+    // already saved in the database (exact phrases first, then any remaining general wording).
+    // One-time: plans now start at ₹2 Lakh.
+    const plansFromFlag = await pool.query("SELECT 1 FROM app_flags WHERE name = 'plans-from-2l'");
+    if (!plansFromFlag.rowCount) {
+      await pool.query("UPDATE site_faqs SET answer = REPLACE(answer, 'Bhisi plans from ₹5 Lakh to ₹1 Crore', 'Bhisi plans from ₹2 Lakh to ₹1 Crore') WHERE answer LIKE '%Bhisi plans from ₹5 Lakh to ₹1 Crore%'");
+      await pool.query("INSERT INTO app_flags (name) VALUES ('plans-from-2l') ON CONFLICT DO NOTHING");
+    }
+    const noFundFlag = await pool.query("SELECT 1 FROM app_flags WHERE name = 'no-fund-v1'");
+    if (!noFundFlag.rowCount) {
+      const swaps = [
+        ['What is a chit fund (Bhisi)?', 'What is a chit (Bhisi)?'],
+        ['Is a chit fund safe and legal in India?', 'Is a chit (Bhisi) safe and legal in India?'],
+        ['Where can I join a chit fund (Bhisi) in Nagpur?', 'Where can I join a chit (Bhisi) group in Nagpur?'],
+        ['Before joining any chit fund,', 'Before joining any chit group,'],
+        ['runs its groups under the Chit Funds Act, 1982.', 'runs its groups under the central chit law of 1982.'],
+        ['understanding of chit funds or financial products', 'understanding of chits, Bhisi or financial products'],
+        ['compliance filings under Chit Funds Act.', 'compliance filings with the Registrar of Chits.'],
+        ['Maharashtra Chit Funds Rules', 'Maharashtra chit rules'],
+        ['Chit Funds Act, 1982', 'central chit law (Act No. 40 of 1982)'],
+        ['Chit Funds Act', 'central chit law'],
+        ['Chit Fund', 'Chit'],
+        ['Chit funds', 'Chits'],
+        ['chit funds', 'chits'],
+        ['chit fund', 'chit'],
+      ];
+      const fix = column => swaps.reduce((sql, _pair, i) => `REPLACE(${sql}, $${i * 2 + 1}, $${i * 2 + 2})`, column);
+      const params = swaps.flat();
+      await pool.query(`UPDATE site_faqs SET question = ${fix('question')}, answer = ${fix('answer')} WHERE question ILIKE '%fund%' OR answer ILIKE '%fund%'`, params);
+      await pool.query(`UPDATE job_openings SET title = ${fix('title')}, description = ${fix('description')}, requirements = ${fix("COALESCE(requirements, '')")} WHERE title ILIKE '%fund%' OR description ILIKE '%fund%' OR requirements ILIKE '%fund%'`, params);
+      await pool.query(`UPDATE site_pages SET title = ${fix('title')}, intro = ${fix('intro')}, body = ${fix('body')} WHERE title ILIKE '%fund%' OR intro ILIKE '%fund%' OR body ILIKE '%fund%'`, params);
+      await pool.query("INSERT INTO app_flags (name) VALUES ('no-fund-v1') ON CONFLICT DO NOTHING");
     }
     // Older setups stored the role inside the name ("Rohan Kamble (Super Admin)"); the role is shown separately now.
     await pool.query("UPDATE admin_security SET display_name = TRIM(REGEXP_REPLACE(display_name, '\\s*\\((Super Admin|System Admin)\\)\\s*$', '')) WHERE display_name ~ '\\((Super Admin|System Admin)\\)\\s*$'");
@@ -780,7 +813,7 @@ app.get('/llms.txt', async (_request, response) => {
   const lines = [
     `# ${site.company}`,
     '',
-    `> ${site.shortName} runs chit fund (Bhisi) savings groups in ${site.city}, India, under the ${site.registeredUnder}. Members pay an equal monthly instalment, and each month one member receives the pooled amount through open, transparent bidding (Boli). Serving families for over ${site.yearsOfService} years.`,
+    `> ${site.shortName} runs Bhisi (chit) savings groups in ${site.city}, India, under the ${site.registeredUnder}. Members pay an equal monthly instalment, and each month one member receives the pooled amount through open, transparent bidding (Boli). Serving families for over ${site.yearsOfService} years.`,
     '',
     '## Company details',
     `- Legal name: ${site.company}`,
@@ -971,7 +1004,7 @@ const LOCAL_CHAT_RESPONSES = [
     matches: question =>
       (/\b(what is|what are|meaning of|define|explain)\b.*\b(chit fund|chit|bhisi)\b/i.test(question)
         || /\b(chit fund|bhisi)\b.*\b(what|meaning)\b/i.test(question)),
-    answer: 'A Bhisi (chit fund) is a group savings plan: everyone saves a fixed amount every month, and each month one member gets the whole pool — so you can get a big amount when you need it, without a loan. Are you saving for something in particular?',
+    answer: 'A Bhisi (chit) is a group savings plan: everyone saves a fixed amount every month, and each month one member gets the whole pool — so you can get a big amount when you need it, without a loan. Are you saving for something in particular?',
   },
   {
     matches: question =>
@@ -1435,13 +1468,13 @@ function adminEnquiry(row) {
 const defaultOpenings = [
   {
     id: 1,
-    title: 'Chit Fund Relationship Officer',
+    title: 'Chit Relationship Officer',
     department: 'Sales & Operations',
     location: 'Nagpur, Maharashtra',
     jobType: 'Full Time',
     experience: '1-3 Years',
     description: 'Guide prospective members through Bhisi savings plans, assist with documentation, and support monthly bidding cycles.',
-    requirements: 'Strong communication skills in Marathi/Hindi/English, basic understanding of chit funds or financial products, customer-focused approach.',
+    requirements: 'Strong communication skills in Marathi/Hindi/English, basic understanding of chits, Bhisi or financial products, customer-focused approach.',
     isActive: true,
     sortOrder: 1,
     createdAt: new Date().toISOString(),
@@ -1454,7 +1487,7 @@ const defaultOpenings = [
     location: 'Nagpur, Maharashtra',
     jobType: 'Full Time',
     experience: '2-4 Years',
-    description: 'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings under Chit Funds Act.',
+    description: 'Manage daily ledgers, member dividend records, bidding records, and assist with compliance filings with the Registrar of Chits.',
     requirements: 'B.Com / M.Com or equivalent, proficiency in Tally/accounting software, attention to detail and ledger accuracy.',
     isActive: true,
     sortOrder: 2,
@@ -1558,7 +1591,7 @@ function fallbackChatAnswer(messages) {
     return `We have Bhisi plans of ${planList}. The monthly amount depends on the plan and on each month’s bidding, so our team works out the exact figures with you. Would you like them to give you a call?`;
   }
   if (/company|about you|who are you|sainand|trust|safe|registered|genuine|legit/.test(question)) {
-    return `Yes — Sainand Chits India is a registered chit fund in ${site.city}, backed by ${site.years || site.yearsOfService} years of service, with open bidding and a statement every month. Is there anything specific you’d like to know?`;
+    return `Yes — Sainand Chits India is a registered chit company in ${site.city}, backed by ${site.years || site.yearsOfService} years of service, with open bidding and a statement every month. Is there anything specific you’d like to know?`;
   }
   if (/document|kyc|eligib|age|who can/.test(question)) {
     return 'Anyone 18 or older can join, with basic ID and address proof. Our team will guide you through it step by step. Would you like them to call you?';
@@ -1924,7 +1957,7 @@ app.post('/api/chat', chatLimiter, async (request, response) => {
   const planList = site.plans.map(plan => siteRender.lakhLabel(plan.amount)).join(', ');
   const userTurns = messages.filter(message => message.role === 'user').length;
   const wantsCall = shouldOfferEnquiry(messages);
-  const systemPrompt = `You are Sai, the friendly assistant on the website of Sainand Chits India Pvt. Ltd., a registered Bhisi (chit fund) company in ${site.city}. Talk like a warm, helpful person at our front desk.
+  const systemPrompt = `You are Sai, the friendly assistant on the website of Sainand Chits India Pvt. Ltd., a registered Bhisi (chit) company in ${site.city}. Talk like a warm, helpful person at our front desk.
 
 How to talk:
 - Have a real conversation. Read what the visitor said and reply to THAT first — greetings, small talk, doubts, worries.
@@ -1942,9 +1975,10 @@ Never share (say our team explains these personally):
 
 You may share:
 - That we offer Bhisi plans of ${planList}.
-- That it is a registered chit fund under the ${site.registeredUnder}, with open monthly bidding and a statement every month, and that the organisation has ${site.yearsOfService} years of service in ${site.city}.
+- That it is a registered chit company under the ${site.registeredUnder}, with open monthly bidding and a statement every month, and that the organisation has ${site.yearsOfService} years of service in ${site.city}.
 - Contact: phone ${site.phone}, email ${site.email}, office hours ${site.hours}.
 
+Never use the word "fund" or "funds". Say chit, chits or Bhisi instead.
 Never claim to be a human, and never claim to see anyone's account or records.`;
 
   try {

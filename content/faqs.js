@@ -8,8 +8,8 @@ module.exports = [
     key: 'what-is',
     sort: 10,
     replaces: { question: 'What is a Bhisi?', answer: 'A Bhisi is a group savings arrangement where members contribute a fixed monthly instalment and one member receives the pooled amount each month through the agreed bidding process.' },
-    question: 'What is a chit fund (Bhisi)?',
-    answer: `A chit fund, called a Bhisi in Maharashtra, is a group savings scheme: a fixed group of members pays an equal amount every month, and each month one member receives the collected amount.
+    question: 'What is a chit (Bhisi)?',
+    answer: `A chit, called a Bhisi in Maharashtra, is a group savings scheme: a fixed group of members pays an equal amount every month, and each month one member receives the collected amount.
 
 It combines saving and borrowing in one plan. Every member receives the pooled amount once during the group's term, and who receives it in a given month is decided by open bidding (Boli) among the members who need the money that month. By the end of the term, every member has both paid in and received the Bhisi.
 
@@ -18,14 +18,14 @@ At Sainand Chits India, our team runs each group, keeps the records, and explain
   {
     key: 'safe-legal',
     sort: 12,
-    question: 'Is a chit fund safe and legal in India?',
-    answer: `Yes. Chit funds are legal in India when they are run by a registered company under the Chit Funds Act, 1982, and supervised by the state's Registrar of Chits.
+    question: 'Is a chit (Bhisi) safe and legal in India?',
+    answer: `Yes. Chits are legal in India when they are run by a registered company under the central chit law (Act No. 40 of 1982), and supervised by the state's Registrar of Chits.
 
 Under the Act, a chit company must get approval for each group before it starts, and must keep a security deposit for the group, which protects members' money. Informal Bhisis run among friends or neighbours do not have this protection.
 
-Before joining any chit fund, check three things: the company's registration, a written agreement for your group, and a receipt for every payment you make.
+Before joining any chit group, check three things: the company's registration, a written agreement for your group, and a receipt for every payment you make.
 
-Sainand Chits India Pvt. Ltd. runs its groups under the Chit Funds Act, 1982. You can see our certificates on the Certificates page, and our team will gladly show you the registration details for your group.`,
+Sainand Chits India Pvt. Ltd. runs its groups under the central chit law of 1982. You can see our certificates on the Certificates page, and our team will gladly show you the registration details for your group.`,
   },
   {
     key: 'auction',
@@ -43,10 +43,10 @@ Our team explains the exact monthly amount for your plan on a free call before y
   {
     key: 'nagpur',
     sort: 16,
-    question: 'Where can I join a chit fund (Bhisi) in Nagpur?',
-    answer: `You can join a Bhisi group with Sainand Chits India, a Nagpur-based chit fund company that has helped families save for over 10 years.
+    question: 'Where can I join a chit (Bhisi) group in Nagpur?',
+    answer: `You can join a Bhisi group with Sainand Chits India, a Nagpur-based chit company that has helped families save for over 10 years.
 
-We run Bhisi plans from ₹5 Lakh to ₹1 Crore for families and businesses in and around Nagpur. To join or ask a question:
+We run Bhisi plans from ₹2 Lakh to ₹1 Crore for families and businesses in and around Nagpur. To join or ask a question:
 • Call or WhatsApp +91 92724 60719 (Monday to Saturday, 10 AM to 7 PM)
 • Visit our office (the address and map are on the Contact page)
 • Send an enquiry on this website, and our team will call you back`,
