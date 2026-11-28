@@ -880,17 +880,6 @@ app.get('/favicon.ico', (_request, response) => {
   response.setHeader('Cache-Control', 'public, max-age=604800');
   response.type('image/x-icon').sendFile(path.join(ROOT, 'images', 'favicon.ico'));
 });
-// Site-ownership files for Bing, Google, Yandex etc. Anything placed in the "verification" folder
-// is shown at the top of the website (verification/BingSiteAuth.xml -> /BingSiteAuth.xml).
-// Only .xml, .html and .txt files are served from it; nothing else in the project is exposed.
-const verificationDir = path.join(ROOT, 'verification');
-app.use((request, response, next) => {
-  if (!/^\/[\w.-]+\.(xml|html|txt)$/i.test(request.path)) return next();
-  const file = path.join(verificationDir, path.basename(request.path));
-  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return next();
-  response.setHeader('Cache-Control', 'no-cache');
-  return response.sendFile(file, { dotfiles: 'deny' });
-});
 app.get('/site.webmanifest', (_request, response) => {
   response.setHeader('Cache-Control', 'public, max-age=86400');
   response.type('application/manifest+json').sendFile(path.join(ROOT, 'site.webmanifest'));
